@@ -16,7 +16,8 @@ function App() {
 
   // Load sessions
   const loadSessions = async () => {
-    const res = await fetch('http://localhost:5000/api/sessions');
+    const url = "https://lumabyte-chatbot-backend.onrender.com/api/sessions" 
+    const res = await fetch(url);
     const data = await res.json();
     setSessions(data);
   };
@@ -26,7 +27,8 @@ function App() {
   }, []);
 
   const createNewSession = async () => {
-    const res = await fetch('http://localhost:5000/api/new-chat');
+    const chatsUrl = "https://lumabyte-chatbot-backend.onrender.com/api/new-chat"
+    const res = await fetch(chatsUrl);
     const data = await res.json();
     loadSessions();
     navigate(`/chat/${data.id}`);

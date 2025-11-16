@@ -11,7 +11,7 @@ function ChatWindow({ refreshSessions }) {
   // Load session using useCallback to avoid ESLint warning
   const loadSession = useCallback(async () => {
     try {
-      const res = await fetch(`http://localhost:5000/api/session/${sessionId}`);
+      const res = await fetch(`https://lumabyte-chatbot-backend.onrender.com/api/session/${sessionId}`);
       const data = await res.json();
       setSession(data);
     } catch (err) {
@@ -27,7 +27,7 @@ function ChatWindow({ refreshSessions }) {
   // Send message function
   const sendMessage = async (question) => {
     try {
-      const res = await fetch(`http://localhost:5000/api/chat/${sessionId}`, {
+      const res = await fetch(`https://lumabyte-chatbot-backend.onrender.com/api/chat/${sessionId}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question })
